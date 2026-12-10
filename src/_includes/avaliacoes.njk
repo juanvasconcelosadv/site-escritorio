@@ -9,11 +9,11 @@
         <h2 id="av-titulo">O que nossos clientes dizem</h2>
         <p>Opiniões públicas deixadas por clientes no nosso Perfil da Empresa no Google.</p>
       </div>
-      <a class="av-nota" href="https://www.google.com/maps/place/?q=place_id:ChIJMaq87z4WpwcRqdRPpCoggvk" target="_blank" rel="noopener" aria-label="Nota 4,9 de 5 com 122 avaliações no Google. Ver todas">
-        <strong>4,9</strong>
+      <a class="av-nota" id="av-nota" href="https://www.google.com/maps/place/?q=place_id:ChIJMaq87z4WpwcRqdRPpCoggvk" target="_blank" rel="noopener" aria-label="Nota 4,9 de 5 com 138 avaliações no Google. Ver todas">
+        <strong id="av-nota-num">4,9</strong>
         <span class="av-nota-dir">
           <span class="av-estrelas" aria-hidden="true">★★★★★</span>
-          <span>122 avaliações no Google</span>
+          <span id="av-total">138 avaliações no Google</span>
         </span>
       </a>
     </div>
@@ -123,22 +123,24 @@
     ["Luanda Lima","Recomendo demais, ótimo atendimento. Toda minha demanda foi resolvida com excelência."]
   ];
   var INTERVALO = 4500;
-
   var trilho = document.getElementById('av-trilho');
   if(!trilho) return;
-  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function estrelas(n){ n = Math.max(1, Math.min(5, Math.round(n || 5))); return '★★★★★'.slice(0,n) + '☆☆☆☆☆'.slice(0,5-n); }
   function card(r){
-    return '<li class="av-card"><span class="av-card-estrelas" aria-label="5 de 5 estrelas">★★★★★</span>'+
+    var n = r[2] || 5;
+    return '<li class="av-card"><span class="av-card-estrelas" aria-label="'+n+' de 5 estrelas">'+estrelas(n)+'</span>'+
       '<p class="av-card-txt">'+esc(r[1])+'</p>'+
       '<div class="av-autor"><span class="av-avatar" aria-hidden="true">'+esc(r[0].charAt(0).toUpperCase())+'</span>'+
       '<div><div class="av-nome">'+esc(r[0])+'</div><div class="av-fonte">Avaliação no Google</div></div></div></li>';
   }
-  // originais + cópias das 4 primeiras para o loop infinito
-  trilho.innerHTML = AV.map(card).join('') + AV.slice(0,4).map(card).join('');
-  var clones = [].slice.call(trilho.children, AV.length);
-  clones.forEach(function(c){ c.setAttribute('aria-hidden','true'); });
-
   var i = 0, timer = null, reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // originais + cópias das 4 primeiras para o loop infinito
+  function montar(){
+    trilho.innerHTML = AV.map(card).join('') + AV.slice(0,4).map(card).join('');
+    [].slice.call(trilho.children, AV.length).forEach(function(c){ c.setAttribute('aria-hidden','true'); });
+  }
+  montar();
   function passo(){ var c = trilho.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 20); }
   function ir(n, anim){
     trilho.style.transition = anim === false ? 'none' : '';
@@ -152,7 +154,6 @@
   function ant(){ if(i <= 0){ ir(AV.length,false); trilho.offsetWidth; } ir(i-1); }
   function play(){ if(reduz) return; stop(); timer = setInterval(prox, INTERVALO); }
   function stop(){ clearInterval(timer); }
-
   var raiz = trilho.closest('.av-carrossel');
   raiz.querySelector('.av-prox').addEventListener('click', function(){ prox(); play(); });
   raiz.querySelector('.av-ant').addEventListener('click', function(){ ant(); play(); });
@@ -161,7 +162,6 @@
   raiz.addEventListener('focusin', stop);
   raiz.addEventListener('focusout', play);
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : play(); });
-
   // arrastar com o dedo no celular
   var x0 = null;
   raiz.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; stop(); }, {passive:true});
@@ -171,8 +171,28 @@
     if(Math.abs(dx) > 40){ dx < 0 ? prox() : ant(); }
     play();
   });
-
   addEventListener('resize', function(){ ir(i,false); });
+
+  // Atualização automática: busca nota, total e avaliações novas no Google (/api/avaliacoes).
+  // Se a busca falhar, ficam os valores fixos acima.
+  function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+  fetch('/api/avaliacoes').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d) return;
+    if(d.total && d.nota){
+      var nota = Number(d.nota).toFixed(1).replace('.', ',');
+      var txt = d.total + (d.total === 1 ? ' avaliação' : ' avaliações') + ' no Google';
+      document.getElementById('av-nota-num').textContent = nota;
+      document.getElementById('av-total').textContent = txt;
+      document.getElementById('av-nota').setAttribute('aria-label','Nota '+nota+' de 5 com '+txt+'. Ver todas');
+    }
+    var ja = {};
+    AV.forEach(function(r){ ja[norm(r[0])] = 1; });
+    var novas = (d.avaliacoes || []).filter(function(v){ return !ja[norm(v.nome)]; })
+      .sort(function(a,b){ return String(b.data).localeCompare(String(a.data)); })
+      .map(function(v){ return [v.nome, v.texto, v.nota]; });
+    if(novas.length){ AV = novas.concat(AV); montar(); ir(0,false); }
+  }).catch(function(){});
+
   ir(0,false);
   play();
 })();
