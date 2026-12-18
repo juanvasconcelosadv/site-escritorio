@@ -54,10 +54,23 @@
         "url": "https://www.instagram.com/dr.juanvasconcelos/"
       },
       {
+        "rede": "Jusbrasil",
+        "rotulo": "Artigos publicados",
+        "icone": "link",
+        "url": "https://juanvasconcelosadv78070528.jusbrasil.com.br/"
+      },
+      {
         "rede": "LinkedIn",
         "rotulo": "Dr. Juan Vasconcelos",
         "icone": "linkedin",
         "url": "https://www.linkedin.com/in/dr-juan-vasconcelos-7b8050259/"
+      },
+      {
+        "rede": "LinkedIn do escritório",
+        "rotulo": "Els Cordeiro & Juan Vasconcelos Advogados",
+        "icone": "linkedin",
+        "url": "https://www.linkedin.com/company/elscordeiro-juanvasconcelos-advogados/",
+        "escritorio": true
       }
     ],
     "fotoPosicao": "50% 18%",
@@ -91,7 +104,67 @@
         ]
       }
     ],
-    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:50% 30%"
+    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:50% 30%",
+    "jusbrasil": "https://juanvasconcelosadv78070528.jusbrasil.com.br/",
+    "linkedinEscritorio": "https://www.linkedin.com/company/elscordeiro-juanvasconcelos-advogados/",
+    "jusbrasilArtigos": [
+      {
+        "titulo": "Nova emenda mudou o processo contra o INSS. O que muda para quem pede benefício?",
+        "url": "https://www.jusbrasil.com.br/artigos/nova-emenda-mudou-o-processo-contra-o-inss-o-que-muda-para-quem-pede-beneficio/7983421529",
+        "resumo": "A Emenda Constitucional 143/2026, em vigor desde 13 de dezembro, não alterou idade mínima nem tempo de contribuição, mas mudou regras do processo contra o INSS."
+      },
+      {
+        "titulo": "Dinheiro guardado pode ser bloqueado? O STJ definiu a proteção de até 40 salários mínimos",
+        "url": "https://www.jusbrasil.com.br/artigos/dinheiro-guardado-pode-ser-bloqueado-o-stj-definiu-a-protecao-de-ate-40-salarios-minimos/7929359959",
+        "resumo": "Explica a decisão do STJ que protege contra penhora o dinheiro guardado até 40 salários mínimos, cerca de R$ 64,8 mil em 2026."
+      },
+      {
+        "titulo": "Print de conversa vale como prova? O STJ respondeu",
+        "url": "https://www.jusbrasil.com.br/artigos/print-de-conversa-vale-como-prova-o-stj-respondeu/7929359655",
+        "resumo": "No processo civil, o print de tela é prova válida e se presume verdadeiro até que a outra parte o conteste de forma concreta."
+      },
+      {
+        "titulo": "O trabalho piorou minha coluna. Tenho direito a pensão da empresa?",
+        "url": "https://www.jusbrasil.com.br/artigos/o-trabalho-piorou-minha-coluna-tenho-direito-a-pensao-da-empresa/7929359442",
+        "resumo": "Quando o trabalho agrava uma doença e a pessoa não consegue mais exercer a mesma função, pode haver direito a pensão paga pela empresa."
+      },
+      {
+        "titulo": "Apelido racista do chefe é só brincadeira? O TST decidiu que não",
+        "url": "https://www.jusbrasil.com.br/artigos/apelido-racista-do-chefe-e-so-brincadeira-o-tst-decidiu-que-nao/7929359280",
+        "resumo": "Chamar o empregado por apelidos ligados à cor da pele é racismo recreativo e gera indenização por dano moral."
+      },
+      {
+        "titulo": "O oficial de justiça não me encontrou. Posso ser preso por isso?",
+        "url": "https://www.jusbrasil.com.br/artigos/o-oficial-de-justica-nao-me-encontrou-posso-ser-preso-por-isso/7929344331",
+        "resumo": "Não ser localizado pelo oficial de justiça, sozinho, não prova fuga e não basta para decretar a prisão preventiva."
+      },
+      {
+        "titulo": "Fiquei desempregado. Posso parar de pagar a pensão alimentícia?",
+        "url": "https://www.jusbrasil.com.br/artigos/fiquei-desempregado-posso-parar-de-pagar-a-pensao-alimenticia/7886878905",
+        "resumo": "O desemprego não suspende a pensão automaticamente. Explica os artigos 1.694 e 1.699 do Código Civil, o risco de prisão civil e como pedir a revisão."
+      },
+      {
+        "titulo": "Mora com os filhos na casa do ex? O STJ decidiu que não cabe aluguel",
+        "url": "https://www.jusbrasil.com.br/artigos/mora-com-os-filhos-na-casa-do-ex-o-stj-decidiu-que-nao-cabe-aluguel/7886864190",
+        "resumo": "O STJ entendeu que quem mora com os filhos no imóvel do ex-companheiro, em regra, não deve pagar aluguel a ele."
+      },
+      {
+        "titulo": "Pensão, divórcio e guarda: como resolver com acordo pela conciliação",
+        "url": "https://www.jusbrasil.com.br/artigos/pensao-divorcio-e-guarda-como-resolver-com-acordo-pela-conciliacao/7886848147",
+        "resumo": "A conciliação permite resolver pensão, divórcio e guarda com acordo e mais rapidez. Mostra como funcionam os Cejuscs e os cuidados antes de assinar."
+      },
+      {
+        "titulo": "Filho fez 18 anos: a pensão alimentícia acaba automaticamente?",
+        "url": "https://www.jusbrasil.com.br/artigos/filho-fez-18-anos-a-pensao-alimenticia-acaba-automaticamente/7886834507",
+        "resumo": "A pensão não acaba sozinha aos 18 anos: a Súmula 358 do STJ exige decisão judicial, e o filho estudante ou com deficiência pode continuar recebendo."
+      },
+      {
+        "titulo": "Morei junto sem casar. Tenho direito aos bens na separação?",
+        "url": "https://www.jusbrasil.com.br/artigos/morei-junto-sem-casar-tenho-direito-aos-bens-na-separacao/7886829173",
+        "resumo": "Na união estável sem contrato escrito vale a comunhão parcial: os bens comprados durante a convivência são divididos."
+      }
+    ],
+    "linkedinTexto": "No LinkedIn, o Dr. Juan Vasconcelos comenta decisões recentes dos tribunais e explica o impacto delas, em publicações de segunda a sexta-feira na página do escritório e no seu perfil profissional."
   },
   {
     "slug": "dra-els-cordeiro",
@@ -140,10 +213,23 @@
         "url": "https://www.instagram.com/elscordeiro.adv/"
       },
       {
+        "rede": "Jusbrasil",
+        "rotulo": "Artigos publicados",
+        "icone": "link",
+        "url": "https://elscordeiro-adv11783.jusbrasil.com.br/"
+      },
+      {
         "rede": "LinkedIn",
         "rotulo": "Dra. Els Cordeiro",
         "icone": "linkedin",
         "url": "https://www.linkedin.com/in/els-cordeiro-171148382/"
+      },
+      {
+        "rede": "LinkedIn do escritório",
+        "rotulo": "Els Cordeiro & Juan Vasconcelos Advogados",
+        "icone": "linkedin",
+        "url": "https://www.linkedin.com/company/elscordeiro-juanvasconcelos-advogados/",
+        "escritorio": true
       }
     ],
     "fotoPosicao": "50% 12%",
@@ -175,6 +261,41 @@
         ]
       }
     ],
-    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:48% 30%"
+    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:48% 30%",
+    "jusbrasil": "https://elscordeiro-adv11783.jusbrasil.com.br/",
+    "linkedinEscritorio": "https://www.linkedin.com/company/elscordeiro-juanvasconcelos-advogados/",
+    "jusbrasilArtigos": [
+      {
+        "titulo": "PEC da Previdência virou Emenda 143: o que muda para quem pede benefício no INSS",
+        "url": "https://www.jusbrasil.com.br/artigos/pec-da-previdencia-virou-emenda-143-o-que-muda-para-quem-pede-beneficio-no-inss/7988642238",
+        "resumo": "A EC 143/2026 manteve as regras de aposentadoria, mas mudou o processo contra o INSS: retroativo, perícia, provas, BPC e RPVs."
+      },
+      {
+        "titulo": "Agentes de saúde e de endemias têm nova regra de aposentadoria: entenda a EC 140/2026",
+        "url": "https://www.jusbrasil.com.br/artigos/agentes-de-saude-e-de-endemias-tem-nova-regra-de-aposentadoria-entenda-a-ec-140-2026/7988635529",
+        "resumo": "A EC 140/2026 criou regras próprias de aposentadoria para agentes comunitários de saúde e de combate às endemias, com idades e regra de transição."
+      },
+      {
+        "titulo": "Auxílio-doença negado pelo Atestmed? Agora existe a reanálise em 10 dias",
+        "url": "https://www.jusbrasil.com.br/artigos/auxilio-doenca-negado-pelo-atestmed-agora-existe-a-reanalise-em-10-dias/7988626482",
+        "resumo": "A Portaria Conjunta MPS/INSS nº 54/2026 criou a reanálise do auxílio-doença negado na análise documental (Atestmed). Explica prazos, cuidados e como pedir."
+      },
+      {
+        "titulo": "O INSS negou meu auxílio-doença. O que fazer agora?",
+        "url": "https://www.jusbrasil.com.br/artigos/o-inss-negou-meu-auxilio-doenca-o-que-fazer-agora/7988625304",
+        "resumo": "A negativa não é o fim da linha: explica os requisitos do benefício, por que tantos pedidos são negados e como recorrer dentro do prazo."
+      },
+      {
+        "titulo": "BPC para pessoa com deficiência exige incapacidade total para o trabalho? Não",
+        "url": "https://www.jusbrasil.com.br/artigos/bpc-para-pessoa-com-deficiencia-exige-incapacidade-total-para-o-trabalho-nao/7988623404",
+        "resumo": "Para receber o BPC, a pessoa com deficiência não precisa estar totalmente incapaz de trabalhar. Explica a lei, o Tema 385 da TNU e os requisitos."
+      },
+      {
+        "titulo": "O INSS pode negar o benefício sem pedir documentos? O que diz o STJ no Tema 1.124",
+        "url": "https://www.jusbrasil.com.br/artigos/o-inss-pode-negar-o-beneficio-sem-pedir-documentos-o-que-diz-o-stj-no-tema-1124/7988619052",
+        "resumo": "O STJ reforçou que o INSS não pode negar automaticamente um pedido bem instruído sem permitir que a prova seja completada."
+      }
+    ],
+    "linkedinTexto": "No LinkedIn, a Dra. Els Cordeiro compartilha comentários sobre Direito Previdenciário e Trabalhista na página do escritório e no seu perfil profissional."
   }
 ]
