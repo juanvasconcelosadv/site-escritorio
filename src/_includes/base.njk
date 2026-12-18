@@ -51,9 +51,10 @@
       "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "16:00" }],
       "areaServed": [{% for c in site.regiao %}{ "@type": "City", "name": "{{ c }}" },{% endfor %} { "@type": "Country", "name": "Brasil" }],
       "knowsAbout": [{% for a in areas %}"{{ a.titulo }}"{% if not loop.last %}, {% endif %}{% endfor %}],
-      "sameAs": ["https://www.instagram.com/{{ site.instagram }}/", "https://www.instagram.com/{{ site.instagramEls }}/", "{{ site.facebook }}"],
+      "sameAs": ["{{ site.facebook }}"{% for u in site.perfisEscritorio %}, "{{ u }}"{% endfor %}],
       "department": [{ "@type": "LegalService", "name": "{{ site.nome }} · Tabira", "telephone": "{{ site.telefoneLink }}", "address": { "@type": "PostalAddress", "streetAddress": "{{ site.unidades[1].rua }}", "addressLocality": "{{ site.unidades[1].cidade }}", "addressRegion": "PE", "postalCode": "{{ site.unidades[1].cep }}", "addressCountry": "BR" } }],
-      "employee": [{% for adv in site.advogados %}{ "@type": "Attorney", "name": "{{ adv.nomeCompleto }}", "jobTitle": "{{ adv.funcao }}" }{% if not loop.last %},{% endif %}{% endfor %}]
+      "founder": [{% for pf in perfis %}{ "@id": "{{ site.url }}/{{ pf.slug }}/#pessoa" }{% if not loop.last %},{% endif %}{% endfor %}],
+      "employee": [{% for pf in perfis %}{ "@type": "Person", "@id": "{{ site.url }}/{{ pf.slug }}/#pessoa", "name": "{{ pf.nome }}", "alternateName": "{{ pf.nomeCompleto }}", "jobTitle": "{{ pf.funcao }}", "url": "{{ site.url }}/{{ pf.slug }}/" }{% if not loop.last %},{% endif %}{% endfor %}]
     },
     { "@type": "WebSite", "@id": "{{ site.url }}/#site", "url": "{{ site.url }}/", "name": "{{ site.nome }}", "inLanguage": "pt-BR", "publisher": { "@id": "{{ site.url }}/#escritorio" } }
   ]
