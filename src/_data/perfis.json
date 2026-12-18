@@ -1,0 +1,180 @@
+[
+  {
+    "slug": "dr-juan-vasconcelos",
+    "nome": "Dr. Juan Vasconcelos",
+    "nomeCompleto": "Juan Emanuel de Moura Vasconcelos",
+    "funcao": "Advogado",
+    "genero": "M",
+    "iniciais": "JV",
+    "oab": "OAB/PE 71.971",
+    "foto": "/assets/img/equipe/WhatsApp%20Image%202026-12-18%20at%2014.58.25%202.jpeg",
+    "seoTitulo": "Dr. Juan Vasconcelos | Advogado em Serra Talhada (PE)",
+    "descricao": "Dr. Juan Vasconcelos, advogado e sócio do escritório Els Cordeiro & Juan Vasconcelos Advogados, em Serra Talhada e Tabira (PE). Direito Civil, Consumidor, Família, Penal, Saúde e Previdenciário.",
+    "chamada": "Advogado e sócio do escritório Els Cordeiro & Juan Vasconcelos Advogados, com atuação em Serra Talhada, Tabira e em todo o Brasil.",
+    "apresentacao": [
+      "Juan Emanuel de Moura Vasconcelos, conhecido como Dr. Juan Vasconcelos, é advogado inscrito na OAB/PE sob o nº 71.971 e sócio do escritório Els Cordeiro & Juan Vasconcelos Advogados, com sede em Serra Talhada e unidade em Tabira, no Sertão do Pajeú.",
+      "Atua principalmente em Direito Civil e do Consumidor, Direito de Família, Direito Penal, Direito da Saúde, Direito Administrativo e Direito Previdenciário, acompanhando clientes do Sertão pernambucano e de outros estados por meio de processos eletrônicos e atendimento on-line.",
+      "Também se dedica à produção de conteúdo jurídico informativo: escreve artigos para o site do escritório e para o Jusbrasil, publica análises de decisões no LinkedIn e explica direitos de forma simples no Instagram, sempre em conformidade com o Código de Ética da OAB e o Provimento 205/2021."
+    ],
+    "areas": [
+      {
+        "titulo": "Direito Civil",
+        "slug": "direito-civil"
+      },
+      {
+        "titulo": "Direito do Consumidor",
+        "slug": "direito-do-consumidor"
+      },
+      {
+        "titulo": "Direito de Família",
+        "slug": "direito-de-familia"
+      },
+      {
+        "titulo": "Direito Penal",
+        "slug": "direito-penal"
+      },
+      {
+        "titulo": "Direito da Saúde",
+        "slug": "direito-da-saude"
+      },
+      {
+        "titulo": "Direito Administrativo",
+        "slug": "direito-administrativo"
+      },
+      {
+        "titulo": "Direito Previdenciário",
+        "slug": "direito-previdenciario"
+      }
+    ],
+    "perfis": [
+      {
+        "rede": "Instagram",
+        "rotulo": "@dr.juanvasconcelos",
+        "icone": "insta",
+        "url": "https://www.instagram.com/dr.juanvasconcelos/"
+      },
+      {
+        "rede": "LinkedIn",
+        "rotulo": "Dr. Juan Vasconcelos",
+        "icone": "linkedin",
+        "url": "https://www.linkedin.com/in/dr-juan-vasconcelos-7b8050259/"
+      }
+    ],
+    "fotoPosicao": "50% 18%",
+    "tribunais": [
+      "Justiça Federal: Juizados Especiais Federais e Varas Federais da 5ª Região (TRF5), inclusive o JEF de Serra Talhada",
+      "Justiça Estadual de Pernambuco (TJPE): comarcas de Serra Talhada, Tabira e demais cidades do Sertão",
+      "Justiça do Trabalho da 6ª Região (TRT6)",
+      "INSS e demais órgãos públicos, na fase administrativa",
+      "Processos eletrônicos em todo o Brasil"
+    ],
+    "experiencia": [
+      {
+        "titulo": "Advogado e sócio",
+        "local": "Els Cordeiro & Juan Vasconcelos Advogados · Serra Talhada e Tabira/PE",
+        "itens": [
+          "Atendimento, consultoria e condução de processos judiciais e administrativos",
+          "Ações cíveis e de consumidor, incluindo contratos bancários, empréstimos consignados e indenizações",
+          "Direito de Família: divórcio, pensão alimentícia, guarda e inventário",
+          "Defesa criminal e acompanhamento de inquéritos",
+          "Direito da Saúde e Direito Administrativo, inclusive demandas contra o poder público",
+          "Atuação conjunta em Direito Previdenciário com a Dra. Els Cordeiro"
+        ]
+      },
+      {
+        "titulo": "Produção de conteúdo jurídico",
+        "local": "Site do escritório, Jusbrasil, LinkedIn e Instagram",
+        "itens": [
+          "Artigos informativos sobre decisões recentes dos tribunais e mudanças na lei",
+          "Publicações no LinkedIn com análise de decisões e seus impactos",
+          "Vídeos e carrosséis no Instagram (@dr.juanvasconcelos) explicando direitos de forma simples"
+        ]
+      }
+    ],
+    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:50% 30%"
+  },
+  {
+    "slug": "dra-els-cordeiro",
+    "nome": "Dra. Els Cordeiro",
+    "nomeCompleto": "Els Cordeiro Bernardino",
+    "funcao": "Advogada",
+    "genero": "F",
+    "iniciais": "EC",
+    "oab": "OAB/PE 40.706-D",
+    "foto": "/assets/img/equipe/WhatsApp%20Image%202026-12-18%20at%2014.54.29%201.jpeg",
+    "seoTitulo": "Dra. Els Cordeiro | Advogada em Serra Talhada (PE)",
+    "descricao": "Dra. Els Cordeiro, advogada e sócia do escritório Els Cordeiro & Juan Vasconcelos Advogados, em Serra Talhada e Tabira (PE). Direito Previdenciário, Trabalhista, Família, Consumidor e Civil.",
+    "chamada": "Advogada e sócia do escritório Els Cordeiro & Juan Vasconcelos Advogados, com atuação em Serra Talhada, Tabira e em todo o Brasil.",
+    "apresentacao": [
+      "Els Cordeiro Bernardino, conhecida como Dra. Els Cordeiro, é advogada inscrita na OAB/PE sob o nº 40.706-D e sócia do escritório Els Cordeiro & Juan Vasconcelos Advogados, com sede em Serra Talhada e unidade em Tabira, no Sertão do Pajeú.",
+      "Sua atuação é voltada sobretudo ao Direito Previdenciário e ao Direito Trabalhista: aposentadorias, BPC/LOAS, auxílio por incapacidade, pensão por morte, revisões junto ao INSS e defesa dos direitos de quem trabalha. Atua também em Direito de Família, do Consumidor e Civil.",
+      "Com atendimento humanizado, acompanha segurados, trabalhadores e famílias do Sertão pernambucano e de outros estados, e escreve artigos informativos para o site do escritório e para o Jusbrasil, sempre em conformidade com o Código de Ética da OAB e o Provimento 205/2021."
+    ],
+    "areas": [
+      {
+        "titulo": "Direito Previdenciário",
+        "slug": "direito-previdenciario"
+      },
+      {
+        "titulo": "Direito Trabalhista",
+        "slug": "direito-trabalhista"
+      },
+      {
+        "titulo": "Direito de Família",
+        "slug": "direito-de-familia"
+      },
+      {
+        "titulo": "Direito do Consumidor",
+        "slug": "direito-do-consumidor"
+      },
+      {
+        "titulo": "Direito Civil",
+        "slug": "direito-civil"
+      }
+    ],
+    "perfis": [
+      {
+        "rede": "Instagram",
+        "rotulo": "@elscordeiro.adv",
+        "icone": "insta",
+        "url": "https://www.instagram.com/elscordeiro.adv/"
+      },
+      {
+        "rede": "LinkedIn",
+        "rotulo": "Dra. Els Cordeiro",
+        "icone": "linkedin",
+        "url": "https://www.linkedin.com/in/els-cordeiro-171148382/"
+      }
+    ],
+    "fotoPosicao": "50% 12%",
+    "tribunais": [
+      "Justiça Federal: Juizados Especiais Federais e Varas Federais da 5ª Região (TRF5), inclusive o JEF de Serra Talhada",
+      "Justiça Estadual de Pernambuco (TJPE): comarcas de Serra Talhada, Tabira e demais cidades do Sertão",
+      "Justiça do Trabalho da 6ª Região (TRT6)",
+      "INSS e demais órgãos públicos, na fase administrativa",
+      "Processos eletrônicos em todo o Brasil"
+    ],
+    "experiencia": [
+      {
+        "titulo": "Advogada e sócia",
+        "local": "Els Cordeiro & Juan Vasconcelos Advogados · Serra Talhada e Tabira/PE",
+        "itens": [
+          "Responsável pela assinatura e pela condução dos processos do escritório",
+          "Aposentadorias (urbana, rural, especial e da pessoa com deficiência), BPC/LOAS, auxílio por incapacidade, pensão por morte e salário-maternidade",
+          "Recursos no INSS, ações no Juizado Especial Federal e revisões de benefícios",
+          "Reclamações trabalhistas: verbas rescisórias, vínculo de emprego, assédio moral e doença ocupacional",
+          "Direito de Família, do Consumidor e Civil"
+        ]
+      },
+      {
+        "titulo": "Produção de conteúdo jurídico",
+        "local": "Site do escritório, Jusbrasil, LinkedIn e Instagram",
+        "itens": [
+          "Artigos informativos sobre Direito Previdenciário e Trabalhista",
+          "Vídeos no Instagram (@elscordeiro.adv) com orientações para segurados e trabalhadores"
+        ]
+      }
+    ],
+    "fotoCirculo": "object-position:50% 0;transform:translateY(12%) scale(1.7);transform-origin:48% 30%"
+  }
+]
