@@ -28,7 +28,7 @@ eleventyComputed:
     </ul>
     <div class="cv-botoes">
       <a class="btn btn-ouro" href="https://wa.me/{{ site.whatsappLink }}?text={{ site.whatsappMensagem | urlencode }}" target="_blank" rel="noopener">{{ icone("whats") }} Fale com o escritório</a>
-      {% for r in perfil.perfis %}<a class="cv-social" href="{{ r.url }}" target="_blank" rel="noopener me" aria-label="{{ r.rede }} de {{ perfil.nome }}">{{ icone(r.icone) }}</a>{% endfor %}
+      {% for r in perfil.perfis %}{% if not r.escritorio %}<a class="cv-social" href="{{ r.url }}" target="_blank" rel="noopener me" aria-label="{{ r.rede }} de {{ perfil.nome }}">{{ icone(r.icone) }}</a>{% endif %}{% endfor %}
     </div>
   </div>
   <figure class="cv-foto">{% if perfil.foto %}<img src="{{ perfil.foto }}" alt="{{ perfil.nome }}, {{ perfil.funcao | lower }} em Serra Talhada (PE)" width="600" height="760" style="object-position:{{ perfil.fotoPosicao or '50% 20%' }}">{% else %}<span>{{ perfil.iniciais }}</span>{% endif %}</figure>
@@ -69,12 +69,41 @@ eleventyComputed:
       <li><a href="/escritorio/">{{ icone("civil") }}<span><strong>Escritório</strong>{{ site.nome }}</span></a></li>
     </ul>
 
+    <h2 class="mt" id="publicacoes">Publicações</h2>
+    <p>{{ perfil.nome }} publica conteúdo jurídico informativo em três frentes: artigos no site do escritório, artigos no Jusbrasil e comentários no LinkedIn.</p>
+    <div class="pub-canais">
+      <a href="#artigos-site"><strong>{{ artigosAutor.length }}</strong><span>artigos no site do escritório</span></a>
+      {% if perfil.jusbrasil %}<a href="{{ perfil.jusbrasil }}" target="_blank" rel="noopener me"><strong>{{ perfil.jusbrasilArtigos.length }}</strong><span>artigos no Jusbrasil</span></a>{% endif %}
+      {% if perfil.linkedinEscritorio %}<a href="{{ perfil.linkedinEscritorio }}" target="_blank" rel="noopener">{{ icone("linkedin") }}<span>comentários no LinkedIn do escritório</span></a>{% endif %}
+    </div>
+
+    {% if perfil.jusbrasilArtigos and perfil.jusbrasilArtigos.length %}
+    <h3 class="pub-titulo">No Jusbrasil</h3>
+    <ul class="pub-lista">
+      {% for a in perfil.jusbrasilArtigos %}<li>
+        <a class="pub-cita" href="{{ a.url }}" target="_blank" rel="noopener">“{{ a.titulo }}”</a>
+        <p>{{ a.resumo }}</p>
+        <a class="mais" href="{{ a.url }}" target="_blank" rel="noopener">Ler no Jusbrasil {{ icone("seta") }}</a>
+      </li>{% endfor %}
+    </ul>
+    <p><a class="btn btn-ouro" href="{{ perfil.jusbrasil }}" target="_blank" rel="noopener me">{{ icone("link") }} Ver o perfil {{ "da" if perfil.genero == "F" else "do" }} {{ perfil.nome }} no Jusbrasil</a></p>
+    {% endif %}
+
     {% if artigosAutor.length %}
-    <h2 class="mt">Artigos de {{ perfil.nome }}</h2>
+    <h3 class="pub-titulo" id="artigos-site">No site do escritório</h3>
     <div class="grade-art" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
       {% for p in artigosAutor | limite(6) %}{% include "card-artigo.njk" %}{% endfor %}
     </div>
     {% if artigosAutor.length > 6 %}<p class="mt"><a class="mais" href="/artigos/">Ver todos os artigos {{ icone("seta") }}</a></p>{% endif %}
+    {% endif %}
+
+    {% if perfil.linkedinTexto %}
+    <h3 class="pub-titulo">No LinkedIn</h3>
+    <p>{{ perfil.linkedinTexto }}</p>
+    <div class="cv-botoes" style="margin-top:12px">
+      {% if perfil.linkedinEscritorio %}<a class="btn btn-ouro" href="{{ perfil.linkedinEscritorio }}" target="_blank" rel="noopener">{{ icone("linkedin") }} Página do escritório no LinkedIn</a>{% endif %}
+      {% for r in perfil.perfis %}{% if r.rede == "LinkedIn" %}<a class="btn pub-btn" href="{{ r.url }}" target="_blank" rel="noopener me">{{ icone("linkedin") }} Perfil {{ "da" if perfil.genero == "F" else "do" }} {{ perfil.nome }}</a>{% endif %}{% endfor %}
+    </div>
     {% endif %}
   </div>
   <aside class="lateral">
@@ -121,12 +150,25 @@ eleventyComputed:
 .cv-outro > span:not(.cv-outro-foto){display:flex;flex-direction:column;font-size:.9rem;color:var(--cinza)}
 .cv-outro small{color:var(--ouro-esc);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
 .cv-outro strong{color:var(--azul);font-family:var(--serif);font-size:1.1rem}
+.pub-canais{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:18px 0 8px}
+.pub-canais a{display:flex;flex-direction:column;gap:4px;background:var(--azul);color:#fff;border-radius:var(--raio);padding:18px;text-decoration:none;transition:.2s}
+.pub-canais a:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.pub-canais strong{font-family:var(--serif);font-size:2rem;color:var(--ouro-2);line-height:1}
+.pub-canais .ico{width:30px;height:30px;color:var(--ouro-2)}
+.pub-canais span{font-size:.9rem;color:#d7deea}
+.pub-titulo{margin:34px 0 14px;font-size:1.35rem}
+.pub-lista{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:14px}
+.pub-lista li{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--ouro);border-radius:var(--raio);padding:18px 20px}
+.pub-cita{font-family:var(--serif);font-size:1.08rem;font-weight:600;color:var(--azul);text-decoration:none;font-style:italic}
+.pub-cita:hover{color:var(--ouro-esc)}
+.pub-lista p{color:var(--cinza);font-size:.95rem;margin:.45em 0 .5em}
+.pub-btn{border:1px solid var(--azul);color:var(--azul);background:#fff}
 @media(max-width:860px){.cv-topo-grade{grid-template-columns:1fr;gap:28px}.cv-foto{justify-self:start;max-width:300px;order:-1}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"ProfilePage","@id":"{{ urlAbs }}#pagina","url":"{{ urlAbs }}","name":{{ perfil.seoTitulo | json | safe }},"inLanguage":"pt-BR","isPartOf":{"@id":"{{ site.url }}/#site"},"mainEntity":{"@id":"{{ urlAbs }}#pessoa"}},
- {"@type":"Person","@id":"{{ urlAbs }}#pessoa","name":{{ perfil.nome | json | safe }},"alternateName":{{ perfil.nomeCompleto | json | safe }},"jobTitle":{{ perfil.funcao | json | safe }},"description":{{ perfil.descricao | json | safe }},"url":"{{ urlAbs }}",{% if perfil.foto %}"image":"{{ perfil.foto | absUrl }}",{% endif %}"identifier":{"@type":"PropertyValue","propertyID":"OAB","value":{{ perfil.oab | json | safe }}},"worksFor":{"@id":"{{ site.url }}/#escritorio"},"workLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Serra Talhada","addressRegion":"PE","addressCountry":"BR"}},"knowsAbout":[{% for a in perfil.areas %}{{ a.titulo | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}],"sameAs":[{% for r in perfil.perfis %}"{{ r.url }}"{% if not loop.last %},{% endif %}{% endfor %}]},
+ {"@type":"Person","@id":"{{ urlAbs }}#pessoa","name":{{ perfil.nome | json | safe }},"alternateName":{{ perfil.nomeCompleto | json | safe }},"jobTitle":{{ perfil.funcao | json | safe }},"description":{{ perfil.descricao | json | safe }},"url":"{{ urlAbs }}",{% if perfil.foto %}"image":"{{ perfil.foto | absUrl }}",{% endif %}"identifier":{"@type":"PropertyValue","propertyID":"OAB","value":{{ perfil.oab | json | safe }}},"worksFor":{"@id":"{{ site.url }}/#escritorio"},"workLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Serra Talhada","addressRegion":"PE","addressCountry":"BR"}},"knowsAbout":[{% for a in perfil.areas %}{{ a.titulo | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}],"sameAs":[{% for r in perfil.perfis | rejectattr("escritorio") %}"{{ r.url }}"{% if not loop.last %},{% endif %}{% endfor %}]},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"O Escritório","item":"{{ site.url }}/escritorio/"},{"@type":"ListItem","position":3,"name":{{ perfil.nome | json | safe }},"item":"{{ urlAbs }}"}]}
 ]}
 </script>
