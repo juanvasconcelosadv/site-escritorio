@@ -5,12 +5,13 @@ tipoOg: article
 {%- from "icones.njk" import icone -%}
 {%- set areaP = null -%}{%- for a in areas %}{% if a.titulo == categoria %}{% set areaP = a %}{% endif %}{% endfor -%}
 {%- set urlAbs = page.url | absUrl -%}
+{%- set pfAutor = perfis | perfilDoAutor(autor) -%}
 <section class="pagina-topo"><div class="wrap">
   <nav class="trilha"><a href="/">Início</a> › <a href="/artigos/">Artigos</a> › {{ categoria }}</nav>
   <span class="tag" style="background:rgba(201,162,74,.16);color:var(--ouro-2)">{{ categoria }}</span>
   <h1 style="margin-top:14px">{{ title }}</h1>
   <p>{{ description }}</p>
-  <p class="meta" style="color:#aebbd0">Por {{ autor or "Dr. Juan Vasconcelos" }} · {{ page.date | dataBR }} · {{ content | leitura }} min de leitura</p>
+  <p class="meta" style="color:#aebbd0">Por {% if pfAutor %}<a href="/{{ pfAutor.slug }}/" style="color:inherit">{{ pfAutor.nome }}</a>{% else %}{{ autor or "Dr. Juan Vasconcelos" }}{% endif %} · {{ page.date | dataBR }} · {{ content | leitura }} min de leitura</p>
 </div></section>
 <section class="secao"><div class="wrap duas-col">
   <article class="artigo">
@@ -24,7 +25,7 @@ tipoOg: article
       <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlAbs | urlencode }}" target="_blank" rel="noopener">{{ icone("linkedin") }} LinkedIn</a>
       <button type="button" data-copiar="{{ urlAbs }}">{{ icone("link") }} Copiar link</button>
     </div>
-    <div class="autor"><div class="foto">{{ "EC" if autor == "Dra. Els Cordeiro" else "JV" }}</div><div><strong>{{ autor or "Dr. Juan Vasconcelos" }}</strong><br><span class="meta">{{ site.nome }}</span></div></div>
+    <div class="autor">{% if pfAutor and pfAutor.foto %}<a class="foto" href="/{{ pfAutor.slug }}/" style="overflow:hidden" aria-label="Conheça {{ pfAutor.nome }}"><img src="{{ pfAutor.foto }}" alt="{{ pfAutor.nome }}" style="width:100%;height:100%;object-fit:cover;{{ pfAutor.fotoCirculo }}"></a>{% else %}<div class="foto">{{ "EC" if autor == "Dra. Els Cordeiro" else "JV" }}</div>{% endif %}<div><strong>{% if pfAutor %}<a href="/{{ pfAutor.slug }}/" style="color:inherit">{{ pfAutor.nome }}</a>{% else %}{{ autor or "Dr. Juan Vasconcelos" }}{% endif %}</strong><br><span class="meta">{% if pfAutor %}{{ pfAutor.funcao }} · {{ pfAutor.oab }} · {% endif %}{{ site.nome }}</span></div></div>
     {%- set rel = collections.posts | daCategoria(categoria) | semAtual(page.url) | limite(2) -%}
     {%- if not rel.length %}{% set rel = collections.posts | semAtual(page.url) | limite(2) %}{% endif -%}
     {% if rel.length %}<h2>Leia também</h2><div class="grade-art" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">{% for p in rel %}{% include "card-artigo.njk" %}{% endfor %}</div>{% endif %}
@@ -40,7 +41,7 @@ tipoOg: article
 </div></section>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ description | json | safe }},"datePublished":"{{ page.date | isoDate }}","dateModified":"{{ (atualizado or page.date) | isoDate }}","inLanguage":"pt-BR","mainEntityOfPage":"{{ urlAbs }}","image":"{{ (imagem or '/assets/img/og-padrao.png') | absUrl }}","articleSection":{{ categoria | json | safe }},"author":{"@type":"Person","name":{{ (autor or "Dr. Juan Vasconcelos") | json | safe }}},"publisher":{"@id":"{{ site.url }}/#escritorio"}},
+ {"@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ description | json | safe }},"datePublished":"{{ page.date | isoDate }}","dateModified":"{{ (atualizado or page.date) | isoDate }}","inLanguage":"pt-BR","mainEntityOfPage":"{{ urlAbs }}","image":"{{ (imagem or '/assets/img/og-padrao.png') | absUrl }}","articleSection":{{ categoria | json | safe }},"author":{"@type":"Person",{% if pfAutor %}"@id":"{{ site.url }}/{{ pfAutor.slug }}/#pessoa","url":"{{ site.url }}/{{ pfAutor.slug }}/",{% endif %}"name":{{ (autor or "Dr. Juan Vasconcelos") | json | safe }}},"publisher":{"@id":"{{ site.url }}/#escritorio"}},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Artigos","item":"{{ site.url }}/artigos/"},{"@type":"ListItem","position":3,"name":{{ title | json | safe }},"item":"{{ urlAbs }}"}]}
 ]}
 </script>
