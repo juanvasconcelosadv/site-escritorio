@@ -82,13 +82,15 @@ description: "Escritório de advocacia em Serra Talhada e Tabira (PE): INSS, BPC
     </div>
     <div class="grade-adv">
       {% for adv in site.advogados %}
+      {%- set pf = perfis | perfilDoAutor(adv.nome) -%}
       <div class="adv revelar">
-        <div class="foto">{% if adv.foto %}<img src="{{ adv.foto }}" alt="{{ adv.nome }}">{% else %}{{ adv.iniciais }}{% endif %}</div>
+        {% if pf %}<a class="foto" href="/{{ pf.slug }}/" aria-label="Conheça {{ adv.nome }}">{% else %}<div class="foto">{% endif %}{% if adv.foto %}<img src="{{ adv.foto }}" alt="{{ adv.nome }}" style="{{ pf.fotoCirculo if pf else '' }}">{% else %}{{ adv.iniciais }}{% endif %}{% if pf %}</a>{% else %}</div>{% endif %}
         <div>
-          <h3>{{ adv.nome }}</h3>
+          <h3>{% if pf %}<a href="/{{ pf.slug }}/" style="color:inherit;text-decoration:none;font-size:inherit;font-weight:inherit;font-family:inherit;display:inline">{{ adv.nome }}</a>{% else %}{{ adv.nome }}{% endif %}</h3>
           <div class="cargo">{{ adv.cargo }}</div>
           <p>{{ adv.bio }}</p>
-          <a href="https://www.instagram.com/{{ adv.instagram }}/" target="_blank" rel="noopener">{{ icone("insta") }} @{{ adv.instagram }}</a>
+          {% if pf %}<a href="/{{ pf.slug }}/">Conheça a atuação {{ "da" if pf.genero == "F" else "do" }} {{ adv.nome }} {{ icone("seta") }}</a><br>{% endif %}
+          <a href="https://www.instagram.com/{{ adv.instagram }}/" target="_blank" rel="noopener" style="margin-top:6px">{{ icone("insta") }} @{{ adv.instagram }}</a>
         </div>
       </div>
       {% endfor %}
