@@ -13,8 +13,8 @@
       "funcao": "Advogada",
       "iniciais": "EC",
       "cargo": "Advogada · Sócia",
-      "foto": "",
-      "bio": "Atuação em Direito Previdenciário, Família, Consumidor e Civil, com atendimento humanizado e foco na solução das demandas das famílias do Sertão."
+      "foto": "/assets/img/equipe/WhatsApp%20Image%202026-12-18%20at%2014.54.29%201.jpeg",
+      "bio": "Atuação em Direito Previdenciário e Trabalhista, Família, Consumidor e Civil, com atendimento humanizado e foco na solução das demandas das famílias do Sertão."
     },
     {
       "nome": "Dr. Juan Vasconcelos",
@@ -24,8 +24,8 @@
       "funcao": "Advogado",
       "iniciais": "JV",
       "cargo": "Advogado · Sócio",
-      "foto": "",
-      "bio": "Atuação em Direito Previdenciário e Cível, Trabalhista, Saúde, Administrativo e Penal, com produção de conteúdo jurídico informativo para a população."
+      "foto": "/assets/img/equipe/WhatsApp%20Image%202026-12-18%20at%2014.58.25%202.jpeg",
+      "bio": "Atuação em Direito Civil e do Consumidor, Família, Penal, Saúde, Administrativo e Previdenciário, com produção de conteúdo jurídico informativo para a população."
     }
   ],
   "telefone": "(87) 9 9620-2591",
@@ -77,5 +77,8 @@
     "Mirandiba",
     "Sertão do Pajeú"
   ],
-  "googleVerificacao": ""
+  "googleVerificacao": "",
+  "perfisEscritorio": [
+    "https://www.tiktok.com/@cordeirovasconcelosadv"
+  ]
 }
