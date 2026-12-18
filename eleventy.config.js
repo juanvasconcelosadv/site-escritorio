@@ -15,6 +15,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("slugArea", (nome, areas) => { const a = (areas || []).find((x) => x.titulo === nome); return a ? a.slug : ""; });
   eleventyConfig.addFilter("daCategoria", (posts, cat) => (posts || []).filter((p) => p.data.categoria === cat));
   eleventyConfig.addFilter("semAtual", (posts, url) => (posts || []).filter((p) => p.url !== url));
+  eleventyConfig.addFilter("doAutor", (posts, nome) => (posts || []).filter((p) => (p.data.autor || "Dr. Juan Vasconcelos") === nome));
+  eleventyConfig.addFilter("perfilDoAutor", (perfis, nome) => (perfis || []).find((x) => x.nome === (nome || "Dr. Juan Vasconcelos")));
   eleventyConfig.addFilter("limite", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("absUrl", (u) => (u && u.startsWith("http") ? u : site.url.replace(/\/$/, "") + (u || "/")));
